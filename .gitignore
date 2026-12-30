@@ -1,13 +1,10 @@
-# Logs
-logs
-*.log
-
-# Dependency directories
 node_modules/
-
-# other
-.old
-.wrangler
+.wrangler/
 dist/
-resources/.local/
-package-lock.json
+.local/
+*.log
+.env*
+.dev.vars*
+*.pem
+*.key
+wrangler.local.*

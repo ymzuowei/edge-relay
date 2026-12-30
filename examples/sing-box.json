@@ -1,0 +1,22 @@
+{
+  "log": { "disabled": true },
+  "inbounds": [
+    { "type": "socks", "listen": "127.0.0.1", "listen_port": 10808,
+      "users": [{ "username": "<LOCAL_USER>", "password": "<LOCAL_PASSWORD>" }] }
+  ],
+  "outbounds": [
+    { "type": "socks", "tag": "upstream", "server": "127.0.0.1", "server_port": 10809,
+      "version": "5", "username": "<UPSTREAM_USER>", "password": "<UPSTREAM_PASSWORD>" },
+    { "type": "vless", "tag": "edge", "server": "worker.example.invalid", "server_port": 443,
+      "uuid": "<RELAY_UUID>", "detour": "upstream",
+      "tls": { "enabled": true, "server_name": "worker.example.invalid" },
+      "transport": { "type": "ws", "path": "/vless-ws" } }
+  ],
+  "route": {
+    "rules": [
+      { "network": "tcp", "domain": ["login.example.invalid"], "port": [10001], "action": "route", "outbound": "edge" },
+      { "network": "tcp", "ip_cidr": ["192.0.2.10/32"], "port": [10002], "action": "route", "outbound": "edge" },
+      { "action": "reject" }
+    ]
+  }
+}

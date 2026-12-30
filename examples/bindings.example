@@ -1,0 +1,2 @@
+RELAY_UUID="<RANDOM_UUID_V4>"
+TARGETS="login.example.invalid:10001,192.0.2.10:10002"

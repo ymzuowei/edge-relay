@@ -1,29 +1,19 @@
 {
-  "name": "v2ray-worker",
-  "version": "2.4",
-  "author": {
-    "name": "Vahid Farid"
-  },
+  "name": "edge-relay",
+  "version": "0.1.0",
+  "author": "Vahid Farid",
+  "license": "GPL-3.0",
   "private": true,
   "scripts": {
-    "deploy": "wrangler deploy",
-    "start": "wrangler dev"
+    "build": "tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "test:loopback": "node test/loopback.mjs"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20240529.0",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/crypto-js": "^4.2.2",
-    "@types/js-yaml": "^4.0.9",
-    "@types/node": "^20.12.13",
-    "@types/uuid": "^9.0.8",
-    "typescript": "^5.0.4",
-    "wrangler": "^3.57.2"
+    "@cloudflare/workers-types": "5.20261227.1",
+    "miniflare": "5.20261217.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
   },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "buffer": "^6.0.3",
-    "crypto-js": "^4.2.0",
-    "js-yaml": "^4.1.0",
-    "uuid": "^9.0.1"
-  }
+  "type": "module"
 }
